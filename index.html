@@ -1,0 +1,942 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Бизнес в цифрах</title>
+<meta name="description" content="Демо-прототип: интерактивные уроки и разборы кейсов для предпринимателей.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&family=STIX+Two+Text:ital,wght@1,500&display=swap">
+<style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
+<style>
+/* Раскладка: первый экран с живой схемой денег, затем одна колонка-урок, как экран ученика Principia; вокруг спокойные секции: кейсы, курсы, «мои цифры», путь читателя для банка */
+:root{
+  --bg:#ffffff; --surface:#ffffff; --surface-muted:#f4f5f4; --line:#e5e5e5; --line-strong:#cfcfcf;
+  --text:#111111; --text-muted:#4b4b4b; --text-soft:#6b6b6b;
+  --primary:#12933f; --primary-edge:#0b6b2d; --on-primary:#ffffff; --progress:#22c55e; --progress-track:#e5e5e5;
+  --accent:#1f6feb; --accent-soft:#eaf2ff; --cta:#1f6feb; --cta-edge:#1a56c4; --on-cta:#ffffff;
+  --ok:#15803d; --ok-bg:#eaf8ef; --bad:#c8322b; --bad-bg:#fdecec; --try:#9a5800; --try-bg:#fff7e2; --try-line:#f3c763;
+  --s1:#2a78d6; --s2:#eb6834; --s3:#1baf7a; --s4:#eda100; --ink-bar:#3b3f3d; --track:#dfe5e1;
+  --font-ui:'Nunito','Segoe UI',system-ui,sans-serif; --font-math:'STIX Two Text','Times New Roman',serif;
+  --r-s:12px; --r-b:16px; --r-c:20px; --r-l:24px; --edge:4px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#0f1412; --surface:#161c19; --surface-muted:#1e2622; --line:#2a332e; --line-strong:#3a4540;
+    --text:#f2f5f3; --text-muted:#b9c2bd; --text-soft:#8a948f;
+    --primary:#3ddc7a; --primary-edge:#1e9e4f; --on-primary:#0f1412; --progress:#3ddc7a; --progress-track:#2a332e;
+    --accent:#60a5fa; --accent-soft:#16233a; --cta:#60a5fa; --cta-edge:#3b7fd4; --on-cta:#0f1412;
+    --ok:#4ade80; --ok-bg:#12261a; --bad:#f87171; --bad-bg:#2a1514; --try:#fbbf24; --try-bg:#2a2110; --try-line:#5f4a16;
+    --s1:#3987e5; --s2:#d95926; --s3:#199e70; --s4:#c98500; --ink-bar:#c9d1cc; --track:#2f3a34;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0f1412; --surface:#161c19; --surface-muted:#1e2622; --line:#2a332e; --line-strong:#3a4540;
+  --text:#f2f5f3; --text-muted:#b9c2bd; --text-soft:#8a948f;
+  --primary:#3ddc7a; --primary-edge:#1e9e4f; --on-primary:#0f1412; --progress:#3ddc7a; --progress-track:#2a332e;
+  --accent:#60a5fa; --accent-soft:#16233a; --cta:#60a5fa; --cta-edge:#3b7fd4; --on-cta:#0f1412;
+  --ok:#4ade80; --ok-bg:#12261a; --bad:#f87171; --bad-bg:#2a1514; --try:#fbbf24; --try-bg:#2a2110; --try-line:#5f4a16;
+  --s1:#3987e5; --s2:#d95926; --s3:#199e70; --s4:#c98500; --ink-bar:#c9d1cc; --track:#2f3a34;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:var(--font-ui);font-weight:500;font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-weight:800;line-height:1.15;margin:0;text-wrap:balance}
+p{margin:0}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.num{font-variant-numeric:tabular-nums}
+
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-block:18px}
+.brand{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.brand b{font-weight:800;font-size:22px;letter-spacing:-0.01em}
+.brand span{color:var(--text-soft);font-weight:700}
+.brand .x{font-style:normal;color:var(--text-soft);font-weight:700;font-size:18px}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:var(--surface-muted);color:var(--text-muted);font-weight:700;font-size:14px}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--primary)}
+.demo-note{font-size:14px;color:var(--text-soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding-block:10px}
+
+.hero{padding-block:36px 20px;display:grid;gap:28px;grid-template-columns:minmax(0,1fr);align-items:center}
+.hero-text{display:grid;gap:20px}
+.hero h1{font-size:clamp(32px,5vw,50px);letter-spacing:-0.02em}
+.hero-text>p{font-size:19px;color:var(--text-muted);max-width:60ch}
+.herocard{border:2px solid var(--line);border-radius:var(--r-l);padding:16px;display:grid;gap:12px;background:var(--surface);min-width:0}
+.herocard h3{font-size:17px}
+.readout{font-weight:800;font-size:19px}
+.readout .ok{color:var(--ok)} .readout .bad{color:var(--bad)}
+@media (min-width:900px){.hero{grid-template-columns:minmax(0,1fr) minmax(0,440px)}}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 24px;border-radius:var(--r-b);border:0;cursor:pointer;font-weight:800;font-size:17px;text-decoration:none;
+  background:var(--primary);color:var(--on-primary);box-shadow:0 var(--edge) 0 var(--primary-edge);transition:transform 80ms,box-shadow 80ms}
+.btn:active{transform:translateY(var(--edge));box-shadow:0 0 0 var(--primary-edge)}
+.btn.second{background:var(--surface);color:var(--text);border:2px solid var(--line-strong);box-shadow:0 var(--edge) 0 var(--line-strong)}
+.btn.second:active{box-shadow:0 0 0 var(--line-strong)}
+.btn[disabled]{background:var(--surface-muted);color:var(--text-soft);box-shadow:0 var(--edge) 0 var(--line);cursor:default}
+.steps3{display:flex;gap:10px;flex-wrap:wrap;list-style:none;margin:0;padding:0;color:var(--text-muted);font-weight:700;font-size:15px}
+.steps3 li{display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:var(--surface-muted)}
+.steps3 b{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--text);color:var(--bg);font-size:13px}
+
+section.block{padding-block:34px}
+.block>h2{font-size:clamp(24px,3.4vw,32px);letter-spacing:-0.01em}
+.block>.lead{color:var(--text-muted);margin-top:8px;max-width:65ch}
+
+.lesson{max-width:700px;margin:24px auto 0;border:2px solid var(--line);border-radius:var(--r-l);background:var(--surface);overflow:hidden}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:14px 14px 0;scrollbar-width:none;align-items:center}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;padding:8px 14px;border-radius:999px;border:2px solid var(--line);background:var(--surface);cursor:pointer;font-weight:700;font-size:15px;color:var(--text-muted)}
+.tab[aria-selected="true"]{border-color:var(--accent);background:var(--accent-soft);color:var(--text)}
+.tabsep{flex:none;font-size:12px;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-soft);padding:0 2px 0 8px}
+.lhead{display:flex;align-items:center;gap:12px;padding:14px 18px 0}
+.prog{flex:1;display:flex;gap:6px}
+.prog i{flex:1;height:8px;border-radius:999px;background:var(--progress-track)}
+.prog i.on{background:var(--progress)}
+.lmeta{font-size:13px;color:var(--text-soft);font-weight:700;white-space:nowrap}
+.stage{padding:18px;display:grid;gap:16px;min-height:420px;align-content:start}
+.kicker{font-size:13px;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-soft)}
+.recap{font-size:15px;color:var(--text-muted)}
+.ask{font-size:21px;font-weight:800;line-height:1.25;text-wrap:balance}
+.story{color:var(--text-muted)}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;padding:14px 16px;border-radius:var(--r-b);border:2px solid var(--line-strong);background:var(--surface);box-shadow:0 var(--edge) 0 var(--line-strong);cursor:pointer;font-weight:700}
+.opt[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);box-shadow:0 var(--edge) 0 var(--accent)}
+.opt[disabled]{cursor:default}
+.fig{background:var(--surface-muted);border-radius:var(--r-c);padding:16px;display:grid;gap:14px;touch-action:pan-y;min-width:0}
+.fig svg{display:block;width:100%;height:auto}
+.figcap{font-size:13px;color:var(--text-soft);font-weight:700}
+
+.bars{display:grid;gap:10px}
+.brow{display:grid;grid-template-columns:104px minmax(0,1fr) 96px;align-items:center;gap:10px}
+.blab{font-size:14px;font-weight:700;color:var(--text-muted)}
+.btrack{position:relative;height:28px;border-radius:6px}
+.seg{position:absolute;top:0;bottom:0;border-radius:4px;min-width:3px}
+.bval{font-weight:800;font-size:15px;text-align:right;font-variant-numeric:tabular-nums}
+.bval.ok{color:var(--ok)} .bval.bad{color:var(--bad)}
+.legend{display:flex;flex-wrap:wrap;gap:8px}
+.lg{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:var(--surface);border:2px solid var(--line);font-size:14px;font-weight:700;color:var(--text)}
+.lg i{width:12px;height:12px;border-radius:3px;flex:none}
+button.lg{cursor:pointer;border-style:dashed;border-color:var(--line-strong);color:var(--text-muted)}
+button.lg[aria-pressed="true"]{border-style:solid;border-color:var(--line);color:var(--text)}
+button.lg[aria-pressed="false"] i{opacity:.35}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.tiles.t3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tile{background:var(--surface);border-radius:var(--r-s);padding:10px 12px;min-width:0}
+.fig.plain .tile,.facts .tile{background:var(--surface-muted)}
+.tile small{display:block;font-size:13px;color:var(--text-soft);font-weight:700}
+.tile b{font-size:19px;font-weight:800}
+.tile b.ok{color:var(--ok)} .tile b.bad{color:var(--bad)}
+.panes{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start}
+.pane{flex:1 1 180px;min-width:0;display:grid;gap:6px}
+.pane.wide{flex:2 1 260px}
+.pane b{font-size:14px;font-weight:800}
+.pane span{font-size:13px;color:var(--text-soft);font-weight:700}
+
+.ctls{display:grid;gap:12px}
+.ctl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center}
+.ctl label{font-weight:700;font-size:15px;color:var(--text-muted)}
+.ctl output{font-weight:800;font-variant-numeric:tabular-nums}
+.ctl input[type=range]{grid-column:1 / -1;width:100%;height:32px;accent-color:var(--accent);margin:0}
+
+.fb{border-radius:var(--r-b);padding:12px 16px;display:grid;gap:4px}
+.fb b{font-weight:800}
+.fb.right{background:var(--ok-bg)} .fb.right b{color:var(--ok)}
+.fb.wrong{background:var(--try-bg);border:1px solid var(--try-line)} .fb.wrong b{color:var(--try)}
+.fb.shown{background:var(--surface-muted)}
+.lfoot{display:flex;gap:12px;flex-wrap:wrap;justify-content:flex-end;align-items:center;padding:14px 18px 18px;border-top:1px solid var(--line)}
+.lfoot .btn{min-width:180px}
+.link{background:none;border:0;padding:8px;color:var(--accent);font-weight:800;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.rule{background:var(--surface-muted);border-radius:var(--r-c);padding:16px 18px;display:grid;gap:10px}
+.formula{font-size:18px;font-weight:700}
+.formula em{font-family:var(--font-math);font-style:italic;font-weight:500;font-size:1.08em}
+.terms{font-size:15px;color:var(--text-muted)}
+.done{display:grid;gap:14px;justify-items:start}
+.done h3{font-size:26px}
+.check{width:56px;height:56px;border-radius:50%;background:var(--ok-bg);display:grid;place-items:center}
+.check svg{width:28px;height:28px}
+
+.product{border:2px solid var(--line);border-radius:var(--r-c);padding:16px 18px;display:grid;gap:10px;width:100%;background:var(--surface);align-content:start;min-width:0}
+.product h3{font-size:19px}
+.product>p{color:var(--text-muted);font-size:15px}
+.product .hint{font-size:13px;color:var(--text-soft)}
+.product .btn{min-height:46px;padding:0 18px;font-size:16px}
+/* Действия банка синие, чтобы не спорить с зелёной кнопкой урока */
+.product .btn:not(.second){background:var(--cta);color:var(--on-cta);box-shadow:0 var(--edge) 0 var(--cta-edge)}
+.product .btn:not(.second):active{box-shadow:0 0 0 var(--cta-edge)}
+.panel{background:var(--surface-muted);border-radius:var(--r-b);padding:14px;display:grid;gap:10px}
+.panel form{display:grid;gap:10px}
+.panel .ctx{font-size:14px;color:var(--text-muted)}
+.panel .demo{font-size:13px;color:var(--text-soft);font-weight:700}
+.times{display:flex;gap:8px;flex-wrap:wrap}
+.times button{padding:8px 12px;border-radius:999px;border:2px solid var(--line-strong);background:var(--surface);font-weight:700;font-size:14px;cursor:pointer}
+.times button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.sent{font-weight:700}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin-top:22px}
+.cards.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+#products{align-items:start}
+.course{border:2px solid var(--line);border-radius:var(--r-c);padding:16px;display:grid;gap:8px;align-content:start;background:var(--surface);text-align:left}
+button.course{cursor:pointer;box-shadow:0 var(--edge) 0 var(--line)}
+button.course:active{transform:translateY(var(--edge));box-shadow:none}
+.course h3{font-size:19px}
+.course .q{color:var(--text-muted);font-size:15px}
+.course ul{margin:0;padding:0;list-style:none;display:grid;gap:2px;font-size:14px;color:var(--text-soft)}
+.course .go{font-weight:800;color:var(--accent);font-size:15px}
+.badge{justify-self:start;font-size:12px;font-weight:800;letter-spacing:0.05em;text-transform:uppercase;padding:3px 10px;border-radius:999px}
+.badge.live{background:var(--ok-bg);color:var(--ok)}
+.badge.idea{background:var(--surface-muted);color:var(--text-soft)}
+.badge.case{background:var(--accent-soft);color:var(--text)}
+.small{font-size:14px;color:var(--text-soft);margin-top:14px;max-width:70ch}
+
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:20px;margin-top:22px}
+.fields{display:grid;gap:12px;align-content:start}
+.field{display:grid;gap:4px}
+.field label{font-size:14px;font-weight:700;color:var(--text-muted)}
+.field input{font:inherit;font-weight:800;padding:10px 12px;border-radius:var(--r-s);border:2px solid var(--line-strong);background:var(--surface);color:var(--text);width:100%;font-variant-numeric:tabular-nums}
+.results{display:grid;gap:12px;align-content:start;min-width:0}
+.res{background:var(--surface-muted);border-radius:var(--r-c);padding:14px 16px}
+.res small{display:block;font-size:14px;color:var(--text-soft);font-weight:700}
+.res b{font-size:24px;font-weight:800}
+.res b.ok{color:var(--ok)} .res b.bad{color:var(--bad)}
+.res p{font-size:14px;color:var(--text-muted);margin-top:2px}
+
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:22px;list-style:none;padding:0;counter-reset:f}
+.flow li{counter-increment:f;border:2px solid var(--line);border-radius:var(--r-c);padding:14px 16px;display:grid;gap:6px;align-content:start}
+.flow li::before{content:counter(f);display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--text);color:var(--bg);font-weight:800;font-size:14px}
+.flow b{font-weight:800}
+.flow span{font-size:15px;color:var(--text-muted)}
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:26px}
+.cols3 h3{font-size:18px;margin-bottom:8px}
+.cols3 ul{margin:0;padding-left:18px;display:grid;gap:6px;color:var(--text-muted);font-size:15px}
+footer{border-top:1px solid var(--line);margin-top:28px;padding-block:22px 34px;color:var(--text-soft);font-size:14px}
+
+.tip{position:fixed;z-index:20;pointer-events:none;background:var(--text);color:var(--bg);font-size:13px;font-weight:700;padding:6px 10px;border-radius:8px;max-width:240px}
+svg .ax{fill:var(--text-soft);font-size:12px;font-family:var(--font-ui);font-weight:700}
+svg .lb{fill:var(--text);font-size:13px;font-family:var(--font-ui);font-weight:800}
+svg .chip{fill:#0b0b0b;font-size:11px;font-family:var(--font-ui);font-weight:800}
+svg .grid{stroke:var(--line-strong);stroke-width:1}
+svg .base{stroke:var(--text-soft);stroke-width:1.5}
+svg [data-chip]{cursor:grab}
+
+@media (max-width:760px){
+  body{font-size:16px}
+  .calc,.cols3,.cards.two{grid-template-columns:minmax(0,1fr)}
+  .flow{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .brow{grid-template-columns:minmax(0,1fr) auto;row-gap:2px}
+  .brow .blab{grid-column:1} .brow .bval{grid-column:2;grid-row:1} .brow .btrack{grid-column:1 / -1}
+  .stage{padding:14px;min-height:0}
+  .tiles,.tiles.t3{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tiles.lead>:first-child{grid-column:1 / -1}
+  .lfoot .btn{flex:1;min-width:0}
+}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><b>Principia</b><i class="x" aria-hidden="true">×</i><b>TBC Biznes</b><span>Бизнес в цифрах</span></div>
+    <span class="pill"><i></i>Совместный проект · демо</span>
+  </header>
+  <p class="demo-note">Демо-прототип совместного проекта Principia и TBC Biznes для обсуждения с командой банка. Это не сайт банка: заявки и ссылки в демо никуда не отправляются. Цифры и кейсы учебные.</p>
+
+  <section class="hero">
+    <div class="hero-text">
+      <h1>Разберитесь в цифрах своего бизнеса</h1>
+      <p>Короткие интерактивные уроки и разборы кейсов для предпринимателей. Сколько остаётся с заказа, когда окупится реклама, хватит ли денег до оплаты: вы двигаете цифры и сразу видите ответ.</p>
+      <div class="row">
+        <a class="btn" href="#uroki">Пройти урок</a>
+        <a class="btn second" href="#kejsy">Разобрать кейс</a>
+      </div>
+      <ol class="steps3">
+        <li><b>1</b>Ваша догадка</li>
+        <li><b>2</b>Проверка на модели</li>
+        <li><b>3</b>Правило и свои цифры</li>
+      </ol>
+    </div>
+    <div class="herocard">
+      <h3>Куда уходят деньги с одного заказа</h3>
+      <div id="hero-fig"></div>
+      <div class="ctls">
+        <div class="ctl"><label for="h-price">Цена заказа</label><output id="h-price-out"></output><input type="range" id="h-price" min="110000" max="200000" step="5000" value="150000"></div>
+        <div class="ctl"><label for="h-ads">Реклама на покупателя</label><output id="h-ads-out"></output><input type="range" id="h-ads" min="0" max="80000" step="5000" value="40000"></div>
+      </div>
+      <p class="readout" id="h-read"></p>
+    </div>
+  </section>
+
+  <section class="block" id="uroki">
+    <h2>Уроки и кейсы из демо</h2>
+    <p class="lead">Четыре урока по три минуты и два разбора кейсов. Ответ проверяет расчёт, а не человек: ошибиться можно, урок подскажет.</p>
+    <div class="lesson" id="lesson">
+      <div class="tabs" role="tablist" id="tabs"></div>
+      <div class="lhead"><div class="prog" id="prog"></div><span class="lmeta" id="lmeta"></span></div>
+      <div class="stage" id="stage"></div>
+      <div class="lfoot" id="lfoot"></div>
+    </div>
+  </section>
+
+  <section class="block" id="kejsy">
+    <h2>Разбор кейсов</h2>
+    <p class="lead">Кейс это решение, которое владелец принимает прямо сейчас. Читатель сам пробует варианты на модели и видит, чем закончится каждый.</p>
+    <div class="cards two" id="cases"></div>
+  </section>
+
+  <section class="block" id="kursy">
+    <h2>Курсы для предпринимателя</h2>
+    <p class="lead">Четыре темы можно попробовать сейчас, остальные показаны как план. В каждом курсе короткие уроки, разбор кейса и расчёт на своих цифрах.</p>
+    <div class="cards" id="courses"></div>
+    <p class="small">Налоговые ставки, пороги и банковские условия в уроках сверяют специалисты банка: в учебных моделях не должно быть устаревших цифр.</p>
+  </section>
+
+  <section class="block" id="cifry">
+    <h2>Мои цифры</h2>
+    <p class="lead">После урока человек подставляет цифры своего бизнеса и видит ту же схему для себя. В полях сейчас пример: магазин с заказом на 150 000 сум.</p>
+    <div class="calc">
+      <form class="fields" id="calc" autocomplete="off">
+        <div class="field"><label for="c-price">Цена заказа, сум</label><input id="c-price" inputmode="numeric" value="150000"></div>
+        <div class="field"><label for="c-cost">Закупка или себестоимость, сум</label><input id="c-cost" inputmode="numeric" value="90000"></div>
+        <div class="field"><label for="c-delivery">Доставка и упаковка, сум</label><input id="c-delivery" inputmode="numeric" value="15000"></div>
+        <div class="field"><label for="c-fee">Комиссия за оплату, %</label><input id="c-fee" inputmode="decimal" value="2"></div>
+        <div class="field"><label for="c-ads">Реклама на одного покупателя, сум</label><input id="c-ads" inputmode="numeric" value="40000"></div>
+        <div class="field"><label for="c-n">Заказов от одного покупателя</label><input id="c-n" inputmode="decimal" value="2"></div>
+        <div class="field"><label for="c-fixed">Постоянные расходы в месяц, сум</label><input id="c-fixed" inputmode="numeric" value="12000000"></div>
+      </form>
+      <div class="results" id="results"></div>
+    </div>
+  </section>
+
+  <section class="block" id="produkty">
+    <h2>Продукты TBC Biznes рядом с уроком</h2>
+    <p class="lead">Блок подбирается под тему: после урока о деньгах на счёте читатель видит кредитную линию, после кейса о второй точке кредит на открытие. У каждого блока три действия: заявка, консультация, переход на сайт банка.</p>
+    <div class="cards two" id="products"></div>
+    <p class="small">Заявка уходит в банк вместе с расчётом из урока: менеджер сразу видит, с какой задачей пришёл человек.</p>
+  </section>
+
+  <section class="block" id="put">
+    <h2>Путь читателя блога до счёта в банке</h2>
+    <p class="lead">Для команды TBC Biznes: как урок встраивается в блог и что получает банк.</p>
+    <ol class="flow">
+      <li><b>Статья в блоге</b><span>Тема, которая волнует предпринимателя: «Почему реклама не окупается».</span></li>
+      <li><b>Урок или кейс</b><span>Прямо в статье или по ссылке. Три-пять минут, без регистрации.</span></li>
+      <li><b>Мои цифры</b><span>Человек считает свой заказ, свою рекламу, свой счёт.</span></li>
+      <li><b>Продукт банка</b><span>Рядом с результатом: заявка, консультация или переход на сайт.</span></li>
+    </ol>
+    <div class="cols3">
+      <div><h3>Предприниматель получает</h3><ul><li>понятный ответ на свой вопрос за несколько минут;</li><li>расчёт на своих цифрах, который можно повторить;</li><li>курсы на русском и узбекском языках.</li></ul></div>
+      <div><h3>Банк получает</h3><ul><li>читателя, который только что посчитал свой бизнес и видит, зачем ему счёт или продукт;</li><li>заявку вместе с расчётом из урока: менеджер знает, о чём говорить;</li><li>цифры по каждому шагу: начал урок, прошёл, открыл расчёт, оставил заявку;</li><li>содержание для блога, которым делятся.</li></ul></div>
+      <div><h3>Что нужно от TBC Biznes</h3><ul><li>какие продукты и темы важнее всего;</li><li>проверка налоговых и банковских формулировок;</li><li>место в блоге и текст предложения;</li><li>согласование, какие данные собираем: контакт только когда человек сам нажал.</li></ul></div>
+    </div>
+  </section>
+
+  <footer>Principia. Демо подготовлено для обсуждения с TBC Biznes. Кнопки предложений в демо ничего не открывают и не отправляют.</footer>
+</div>
+<div class="tip" id="tip" hidden></div>
+
+<script>
+(function(){
+'use strict';
+/*LOGIC-START*/
+var L={
+  unit:{
+    fee:function(s){return Math.round(s.price*s.feePct/100);},
+    margin:function(s){return s.price-s.cost-s.delivery-L.unit.fee(s);},
+    costsOn:function(s){return s.cost+(s.on.delivery?s.delivery:0)+(s.on.fee?L.unit.fee(s):0)+(s.on.ads?s.ads:0);},
+    perOrder:function(s){return s.price-L.unit.costsOn(s);},
+    perCustomer:function(s,n){return (n==null?s.n:n)*L.unit.margin(s)-s.ads;}
+  },
+  be:{
+    revenue:function(s,q){return s.price*s.days*q;},
+    costs:function(s,q){return s.fixed+s.varc*s.days*q;},
+    profit:function(s,q,price){var p=price==null?s.price:price;return (p-s.varc)*s.days*q-s.fixed;}
+  },
+  ads:{
+    shows:function(s){return s.budget/s.cpm*1000;},
+    clicks:function(s){return L.ads.shows(s)*s.ctr/100;},
+    buyers:function(s){return L.ads.clicks(s)*s.cr/100;},
+    cac:function(s){var b=L.ads.buyers(s);return b>0?s.budget/b:Infinity;},
+    profit:function(s){return L.ads.buyers(s)*s.margin-s.budget;}
+  },
+  cash:{
+    weeks:8,
+    balance:function(s,t){return s.start+s.sell*s.pre/100-(t>=s.sup?s.buy:0)+(t>=s.cus?s.sell*(1-s.pre/100):0);},
+    min:function(s){var m=Infinity;for(var t=0;t<=L.cash.weeks;t++)m=Math.min(m,L.cash.balance(s,t));return m;}
+  },
+  pay:{
+    months:24,
+    scn:function(s,name){var r=copy(s,{});if(name==='price')r.margin=s.margin+3000;if(name==='rent')r.fixed=s.fixed-5e6;if(name==='ramp')r.ramp=1;return r;},
+    monthly:function(s,k){return s.margin*30*s.q*(k<=s.ramp?0.5:1)-s.fixed;},
+    series:function(s){var a=[-s.invest];for(var k=1;k<=L.pay.months;k++)a.push(a[k-1]+L.pay.monthly(s,k));return a;},
+    payback:function(s){var a=L.pay.series(s);for(var k=1;k<a.length;k++)if(a[k]>=0)return k;return null;}
+  },
+  sale:{
+    margin:function(s,d){return Math.round(s.price*(1-d/100)*(1-s.feePct/100))-s.cost-s.delivery;},
+    need:function(s,d){var m=L.sale.margin(s,d==null?s.disc:d);return m>0?Math.ceil(s.base*L.sale.margin(s,0)/m):null;}
+  }
+};
+function copy(o,patch){var r=JSON.parse(JSON.stringify(o));for(var k in patch)r[k]=patch[k];return r;}
+/*LOGIC-END*/
+
+var NB=' ';
+function fmt(n){var s=String(Math.round(Math.abs(n))).replace(/\B(?=(\d{3})+(?!\d))/g,NB);return (n<0?'−':'')+s;}
+function sum(n){return fmt(n)+' сум';}
+function mln(n){var v=Math.round(Math.abs(n)/1e4)/100;var t=String(v).replace('.',',');return (n<0?'−':'')+t+' млн';}
+function pct(v){return String(v).replace('.',',')+' %';}
+function times(v){return String(Math.round(v*100)/100).replace('.',',');}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');}
+function $(s,r){return (r||document).querySelector(s);}
+
+/* ---------- Рисунки ---------- */
+function narrow(){return stage.clientWidth<520;}
+function seg(from,to,max,color,tip){
+  var l=from/max*100,w=Math.max(0,(to-from)/max*100);
+  return '<span class="seg" tabindex="0" style="left:'+l.toFixed(3)+'%;width:calc('+w.toFixed(3)+'% - 2px);background:'+color+'" data-tip="'+esc(tip)+'"></span>';
+}
+function brow(label,segs,val,cls){
+  return '<div class="brow"><div class="blab">'+label+'</div><div class="btrack">'+segs+'</div><div class="bval '+(cls||'')+'">'+val+'</div></div>';
+}
+var PARTS=[
+  {k:'cost',name:'Закупка',color:'var(--s1)'},
+  {k:'delivery',name:'Доставка',color:'var(--s2)'},
+  {k:'fee',name:'Комиссия',color:'var(--s3)'},
+  {k:'ads',name:'Реклама',color:'var(--s4)'}
+];
+function partValue(m,k){return k==='fee'?L.unit.fee(m):m[k];}
+/* Схема денег: слева цена заказа, справа то, на что она расходится. Ширина каждой ленты в масштабе суммы */
+function flowFig(m,nw){
+  var T=[];PARTS.forEach(function(p){if(p.k==='cost'||m.on[p.k]){var v=partValue(m,p.k);if(v>0)T.push({n:p.name,v:v,c:p.color});}});
+  var costs=T.reduce(function(a,p){return a+p.v;},0),left=m.price-costs;
+  if(left>0)T.push({n:'Остаётся',v:left,c:'var(--ok)'});
+  var S=[{n:'Цена',v:m.price,c:'var(--ink-bar)'}];if(left<0)S.push({n:'Убыток',v:-left,c:'var(--bad)'});
+  var total=Math.max(m.price,costs),W=nw?340:520,H=nw?250:240,lab=nw?136:176,nd=14,lx=4,rx=W-lab-nd,top=26,bot=H-6,gap=6;
+  var k=((bot-top)-gap*(T.length-1))/total,y=top;
+  S.forEach(function(q){q.y=y;q.h=q.v*k;y+=q.h+gap;});y=top;
+  T.forEach(function(q){q.y=y;q.h=q.v*k;y+=q.h+gap;});
+  var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Схема: на что расходится цена одного заказа">';
+  var i=0,j=0,rs=S[0].v,rt=T[0].v,sy=S[0].y,ty=T[0].y,x0=lx+nd,x1=rx,mx=(x0+x1)/2;
+  while(i<S.length&&j<T.length){
+    var v=Math.min(rs,rt),h=v*k;
+    if(h>0.01)s+='<path d="M'+x0+' '+sy.toFixed(2)+'C'+mx+' '+sy.toFixed(2)+' '+mx+' '+ty.toFixed(2)+' '+x1+' '+ty.toFixed(2)+'L'+x1+' '+(ty+h).toFixed(2)+'C'+mx+' '+(ty+h).toFixed(2)+' '+mx+' '+(sy+h).toFixed(2)+' '+x0+' '+(sy+h).toFixed(2)+'Z" fill="'+T[j].c+'" fill-opacity="0.28"/>';
+    rs-=v;rt-=v;sy+=h;ty+=h;
+    if(rs<=1e-6){i++;if(i<S.length){rs=S[i].v;sy=S[i].y;}}
+    if(rt<=1e-6){j++;if(j<T.length){rt=T[j].v;ty=T[j].y;}}
+  }
+  S.forEach(function(q,idx){
+    s+='<rect x="'+lx+'" y="'+q.y.toFixed(2)+'" width="'+nd+'" height="'+Math.max(q.h,2).toFixed(2)+'" rx="3" fill="'+q.c+'" tabindex="0" data-tip="'+q.n+': '+sum(q.v)+'"/>';
+    if(idx===0)s+='<text class="lb" x="'+lx+'" y="'+(top-9)+'">Цена '+fmt(q.v)+'</text>';
+    else s+='<text class="lb" x="'+(lx+nd+6)+'" y="'+Math.min(H-4,q.y+q.h/2+4).toFixed(1)+'">Убыток '+fmt(q.v)+'</text>';
+  });
+  var ly=-99;
+  T.forEach(function(q){
+    s+='<rect x="'+rx+'" y="'+q.y.toFixed(2)+'" width="'+nd+'" height="'+Math.max(q.h,2).toFixed(2)+'" rx="3" fill="'+q.c+'" tabindex="0" data-tip="'+q.n+': '+sum(q.v)+'"/>';
+    var cy=Math.min(H-3,Math.max(q.y+q.h/2+4,ly+15));ly=cy;
+    s+='<text class="lb" x="'+(rx+nd+8)+'" y="'+cy.toFixed(1)+'">'+q.n+'<tspan class="ax" dx="6">'+fmt(q.v)+'</tspan></text>';
+  });
+  return s+'</svg>';
+}
+function orderFig(m,st){
+  var legend='';
+  if(st.toggles)legend='<div class="legend">'+PARTS.filter(function(p){return p.k!=='cost';}).map(function(p){
+    return '<button type="button" class="lg" data-tog="'+p.k+'" aria-pressed="'+(m.on[p.k]?'true':'false')+'">'+(m.on[p.k]?'':'+ ')+'<i style="background:'+p.color+'"></i>'+p.name+' · '+fmt(partValue(m,p.k))+'</button>';}).join('')+'</div>';
+  var left=L.unit.perOrder(m);
+  return flowFig(m,narrow())+legend+'<div class="tiles t3"><div class="tile"><small>Цена</small><b class="num">'+fmt(m.price)+'</b></div><div class="tile"><small>Расходы на заказ</small><b class="num">'+fmt(L.unit.costsOn(m))+'</b></div><div class="tile"><small>'+(left>=0?'Остаётся с заказа':'Убыток с заказа')+'</small><b class="num '+(left>0?'ok':'bad')+'">'+fmt(left)+'</b></div></div>';
+}
+function customerFig(m){
+  var mg=L.unit.margin(m),got=m.n*mg,left=L.unit.perCustomer(m),max=5*mg*1.02,segs='';
+  for(var i=0;i<m.n;i++)segs+=seg(i*mg,(i+1)*mg,max,'var(--s1)','Заказ '+(i+1)+': '+sum(mg));
+  var rest=left>=0?seg(m.ads,got,max,'var(--ok)','Остаётся с покупателя: '+sum(left)):seg(got,m.ads,max,'var(--bad)','Убыток: '+sum(-left));
+  return '<div class="bars">'+
+    brow('Заказы',segs,fmt(got))+
+    brow('Реклама',seg(0,m.ads,max,'var(--s4)','Реклама на покупателя, один раз: '+sum(m.ads)),fmt(m.ads))+
+    brow(left>=0?'Остаётся':'Убыток',rest,fmt(left),left>=0?'ok':'bad')+
+    '</div><div class="legend"><span class="lg"><i style="background:var(--s1)"></i>Один заказ приносит '+fmt(mg)+'</span><span class="lg"><i style="background:var(--s4)"></i>Реклама, один раз · '+fmt(m.ads)+'</span></div>';
+}
+function beGeo(){return narrow()?{W:360,H:300,l:38,r:76,t:16,b:40,qmax:150}:{W:560,H:320,l:44,r:86,t:16,b:40,qmax:150};}
+function beFig(m,st,cur){
+  var g=beGeo(),pw=g.W-g.l-g.r,ph=g.H-g.t-g.b;
+  var top=Math.max(L.be.revenue(m,g.qmax),L.be.costs(m,g.qmax)),ymax=Math.ceil(top/20e6)*20e6;
+  function X(q){return g.l+q/g.qmax*pw;} function Y(v){return g.t+ph-v/ymax*ph;}
+  function Rv(q){return L.be.revenue(m,q);} function Cv(q){return L.be.costs(m,q);}
+  function wedge(a,b,color){if(b-a<0.01)return '';return '<polygon points="'+X(a)+','+Y(Rv(a))+' '+X(b)+','+Y(Rv(b))+' '+X(b)+','+Y(Cv(b))+' '+X(a)+','+Y(Cv(a))+'" fill="'+color+'" fill-opacity="0.16"/>';}
+  var s='<svg viewBox="0 0 '+g.W+' '+g.H+'" role="img" aria-label="График: выручка и расходы кофейни в месяц в зависимости от числа чашек в день"'+(st.drag?' style="cursor:ew-resize"':'')+'>';
+  for(var v=0;v<=ymax;v+=ymax/4){s+='<line class="'+(v===0?'base':'grid')+'" x1="'+g.l+'" x2="'+(g.l+pw)+'" y1="'+Y(v)+'" y2="'+Y(v)+'"/><text class="ax" x="'+(g.l-8)+'" y="'+(Y(v)+4)+'" text-anchor="end">'+Math.round(v/1e6)+'</text>';}
+  for(var q=0;q<=g.qmax;q+=30)s+='<text class="ax" x="'+X(q)+'" y="'+(g.H-g.b+18)+'" text-anchor="middle">'+q+'</text>';
+  s+='<text class="ax" x="'+(g.l+pw/2)+'" y="'+(g.H-4)+'" text-anchor="middle">чашек в день</text><text class="ax" x="'+g.l+'" y="11" text-anchor="end">млн</text>';
+  var qb=m.fixed/((m.price-m.varc)*m.days);
+  s+=wedge(0,Math.min(m.q,qb),'var(--bad)')+(m.q>qb?wedge(qb,m.q,'var(--ok)'):'');
+  s+='<line x1="'+X(0)+'" y1="'+Y(Cv(0))+'" x2="'+X(g.qmax)+'" y2="'+Y(Cv(g.qmax))+'" stroke="var(--s2)" stroke-width="2" stroke-linecap="round"/>';
+  s+='<line x1="'+X(0)+'" y1="'+Y(Rv(0))+'" x2="'+X(g.qmax)+'" y2="'+Y(Rv(g.qmax))+'" stroke="var(--s1)" stroke-width="2" stroke-linecap="round"/>';
+  var yr=Y(Rv(g.qmax)),yc=Y(Cv(g.qmax));if(Math.abs(yr-yc)<16){if(yr<yc){yc=yr+16;}else{yr=yc+16;}}
+  s+='<text class="lb" x="'+(X(g.qmax)+8)+'" y="'+(yr+4)+'">Выручка</text><text class="lb" x="'+(X(g.qmax)+8)+'" y="'+(yc+4)+'">Расходы</text>';
+  var R=Rv(m.q),C=Cv(m.q),P=R-C;
+  s+='<line x1="'+X(m.q)+'" x2="'+X(m.q)+'" y1="'+g.t+'" y2="'+(g.t+ph)+'" stroke="var(--text-soft)" stroke-width="1"/>';
+  s+='<circle cx="'+X(m.q)+'" cy="'+Y(C)+'" r="5" fill="var(--s2)" stroke="var(--surface-muted)" stroke-width="2"/><circle cx="'+X(m.q)+'" cy="'+Y(R)+'" r="5" fill="var(--s1)" stroke="var(--surface-muted)" stroke-width="2"/>';
+  if(st.drag)s+='<circle cx="'+X(m.q)+'" cy="'+(g.t+ph)+'" r="9" fill="var(--accent)" stroke="var(--surface-muted)" stroke-width="3"/>';
+  if(cur.status==='right'||cur.status==='shown')s+='<circle cx="'+X(qb)+'" cy="'+Y(Cv(qb))+'" r="10" fill="none" stroke="var(--text)" stroke-width="2"/>';
+  s+='</svg>';
+  return '<div class="legend"><span class="lg"><i style="background:var(--s1)"></i>Выручка в месяц</span><span class="lg"><i style="background:var(--s2)"></i>Расходы в месяц</span></div>'+s+
+    '<div class="tiles t4"><div class="tile"><small>Чашек в день</small><b class="num">'+m.q+'</b></div><div class="tile"><small>Выручка</small><b class="num">'+mln(R)+'</b></div><div class="tile"><small>Расходы</small><b class="num">'+mln(C)+'</b></div><div class="tile"><small>'+(P>=0?'Прибыль':'Убыток')+'</small><b class="num '+(P>=0?'ok':'bad')+'">'+mln(P)+'</b></div></div>';
+}
+/* Точки-люди: доля закрашенных точек равна доле перешедших и купивших */
+function dots(cols,rows,on,color,label){
+  var p=12,r=4,s='<svg viewBox="0 0 '+(cols*p)+' '+(rows*p)+'" role="img" aria-label="'+esc(label)+'">';
+  for(var i=0;i<cols*rows;i++)s+='<circle cx="'+((i%cols)*p+p/2)+'" cy="'+(Math.floor(i/cols)*p+p/2)+'" r="'+r+'" fill="'+(i<on?color:'var(--track)')+'"/>';
+  return s+'</svg>';
+}
+function adsFig(m){
+  var cl=L.ads.clicks(m),bu=L.ads.buyers(m),cac=L.ads.cac(m),P=L.ads.profit(m),a=Math.round(m.ctr*2),b=Math.round(m.cr);
+  return '<div class="panes">'+
+    '<div class="pane wide"><b>Из 200 человек, увидевших рекламу</b>'+dots(20,10,a,'var(--s1)','Из 200 увидевших перешли '+a)+'<span>перешли в магазин: '+a+', это '+pct(m.ctr)+'</span></div>'+
+    '<div class="pane"><b>Из 100 перешедших</b>'+dots(10,10,b,'var(--s3)','Из 100 перешедших купили '+b)+'<span>купили: '+b+', это '+pct(m.cr)+'</span></div>'+
+    '</div><div class="tiles t3">'+
+    '<div class="tile"><small>Бюджет</small><b class="num">'+mln(m.budget)+'</b></div>'+
+    '<div class="tile"><small>Переходов</small><b class="num">'+fmt(cl)+'</b></div>'+
+    '<div class="tile"><small>Покупателей</small><b class="num">'+fmt(bu)+'</b></div>'+
+    '<div class="tile"><small>Один покупатель стоит</small><b class="num">'+fmt(cac)+'</b></div>'+
+    '<div class="tile"><small>С заказа остаётся</small><b class="num">'+fmt(m.margin)+'</b></div>'+
+    '<div class="tile"><small>Итог рекламы</small><b class="num '+(P>0?'ok':'bad')+'">'+(P>0?'+':'')+mln(P)+'</b></div></div>';
+}
+function cashGeo(){var nw=narrow(),g={W:nw?360:560,H:nw?306:316,l:nw?38:44,r:10,t:22,b:84};g.pw=g.W-g.l-g.r;g.ph=g.H-g.t-g.b;g.n=L.cash.weeks+1;g.band=g.pw/g.n;g.bw=nw?18:24;return g;}
+function cashFig(m,st,cur){
+  var g=cashGeo(),W=g.W,H=g.H,l=g.l,t=g.t,b=g.b,pw=g.pw,ph=g.ph,n=g.n,band=g.band,bw=g.bw,ymin=-60e6,ymax=120e6;
+  var can=(st.chips||[]).indexOf('sup')>=0&&cur.status!=='right'&&cur.status!=='shown';
+  function Y(v){return t+(ymax-v)/(ymax-ymin)*ph;}
+  function CX(i){return l+band*i+band/2;}
+  var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Столбцы: сколько денег на счёте в каждую неделю, под ними платежи">';
+  for(var v=ymin;v<=ymax;v+=60e6)s+='<line class="'+(v===0?'base':'grid')+'" x1="'+l+'" x2="'+(l+pw)+'" y1="'+Y(v)+'" y2="'+Y(v)+'"/><text class="ax" x="'+(l-8)+'" y="'+(Y(v)+4)+'" text-anchor="end">'+(v<0?'−':'')+Math.abs(v/1e6)+'</text>';
+  s+='<text class="ax" x="'+l+'" y="12" text-anchor="end">млн</text>';
+  var minv=L.cash.min(m),minDone=false;
+  for(var i=0;i<n;i++){
+    var bal=L.cash.balance(m,i),cx=CX(i),y0=Y(0),y1=Y(Math.max(ymin,Math.min(ymax,bal))),neg=bal<0;
+    s+='<rect x="'+(cx-bw/2)+'" y="'+Math.min(y0,y1)+'" width="'+bw+'" height="'+Math.max(2,Math.abs(y1-y0))+'" rx="4" fill="'+(neg?'var(--bad)':'var(--s1)')+'" tabindex="0" data-tip="'+(i===0?'Сейчас':'Неделя '+i)+': на счёте '+mln(bal)+' сум"/>';
+    if((neg&&bal===minv&&!minDone)||i===n-1){s+='<text class="lb" x="'+cx+'" y="'+(neg?y1+16:y1-6)+'" text-anchor="middle">'+mln(bal).replace(' млн','')+'</text>';if(neg)minDone=true;}
+    s+='<text class="ax" x="'+cx+'" y="'+(H-b+16)+'" text-anchor="middle">'+i+'</text>';
+  }
+  s+='<text class="ax" x="'+(l+pw)+'" y="'+(H-b+30)+'" text-anchor="end" style="font-size:10px">недели</text>';
+  var cw=Math.min(band-3,46),y1r=H-b+36,y2r=H-b+60;
+  function chip(week,row,txt,color,key,tipText){
+    var x=CX(week)-cw/2;
+    return '<g'+(key?' data-chip="'+key+'"':'')+' tabindex="0" data-tip="'+esc(tipText)+'"><rect x="'+x+'" y="'+row+'" width="'+cw+'" height="20" rx="6" fill="'+color+'"'+(key?' stroke="var(--text)" stroke-width="2"':'')+'/><text class="chip" x="'+CX(week)+'" y="'+(row+14)+'" text-anchor="middle">'+txt+'</text></g>';
+  }
+  s+=chip(m.sup,y1r,'−'+m.buy/1e6,'var(--s2)',can?'sup':'','Плата поставщику: '+mln(m.buy)+' сум, неделя '+m.sup);
+  if(m.pre>0)s+=chip(0,y2r,'+'+m.sell*m.pre/100/1e6,'var(--s3)','','Предоплата покупателя: '+mln(m.sell*m.pre/100)+' сум');
+  if(m.pre<100)s+=chip(m.cus,y2r,'+'+m.sell*(1-m.pre/100)/1e6,'var(--s3)','','Оплата покупателя: '+mln(m.sell*(1-m.pre/100))+' сум, неделя '+m.cus);
+  s+='</svg>';
+  return s+'<div class="legend"><span class="lg"><i style="background:var(--s2)"></i>Плата поставщику'+(can?': перетащите на другую неделю':'')+'</span><span class="lg"><i style="background:var(--s3)"></i>Деньги покупателя</span></div>'+
+    '<div class="tiles t3 lead"><div class="tile"><small>Самый низкий остаток</small><b class="num '+(minv<0?'bad':'ok')+'">'+mln(minv)+'</b></div><div class="tile"><small>Через '+L.cash.weeks+' недель</small><b class="num">'+mln(L.cash.balance(m,L.cash.weeks))+'</b></div><div class="tile"><small>Прибыль сделки</small><b class="num">'+mln(m.sell-m.buy)+'</b></div></div>';
+}
+/* Кейс «Вторая точка»: деньги точки нарастающим итогом по месяцам */
+function payFig(m){
+  var nw=narrow(),W=nw?360:560,H=nw?290:310,l=nw?40:46,r=nw?14:18,t=30,b=38,pw=W-l-r,ph=H-t-b,N=L.pay.months;
+  var two=m.scn!=='base',sc=L.pay.scn(m,m.scn),A=L.pay.series(sc),B=two?L.pay.series(m):null,all=B?A.concat(B):A;
+  var lo=Math.min.apply(null,all),hi=Math.max(Math.max.apply(null,all),60e6);
+  var step=[30e6,60e6,120e6,240e6,480e6].filter(function(x){return (hi-lo)/x<=6;})[0]||480e6;
+  var ymin=Math.floor(lo/step)*step,ymax=Math.ceil(hi/step)*step;
+  function X(k){return l+k/N*pw;} function Y(v){return t+(ymax-v)/(ymax-ymin)*ph;}
+  function pts(a){return a.map(function(v,k){return X(k).toFixed(1)+','+Y(v).toFixed(1);}).join(' ');}
+  function cross(a){for(var k=1;k<a.length;k++)if(a[k]>=0)return k-1+(0-a[k-1])/(a[k]-a[k-1]);return null;}
+  var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="График: деньги второй точки нарастающим итогом по месяцам"><defs><clipPath id="cp-pos"><rect x="'+l+'" y="'+t+'" width="'+pw+'" height="'+(Y(0)-t)+'"/></clipPath><clipPath id="cp-neg"><rect x="'+l+'" y="'+Y(0)+'" width="'+pw+'" height="'+(t+ph-Y(0))+'"/></clipPath></defs>';
+  for(var v=ymin;v<=ymax+1;v+=step)s+='<line class="'+(v===0?'base':'grid')+'" x1="'+l+'" x2="'+(l+pw)+'" y1="'+Y(v)+'" y2="'+Y(v)+'"/><text class="ax" x="'+(l-8)+'" y="'+(Y(v)+4)+'" text-anchor="end">'+(v<0?'−':'')+Math.abs(v/1e6)+'</text>';
+  for(var k=0;k<=N;k+=6)s+='<text class="ax" x="'+X(k)+'" y="'+(H-b+18)+'" text-anchor="middle">'+k+'</text>';
+  s+='<text class="ax" x="'+(l+pw/2)+'" y="'+(H-4)+'" text-anchor="middle">месяцы после открытия</text><text class="ax" x="'+l+'" y="'+(t-12)+'" text-anchor="end">млн</text>';
+  s+='<line x1="'+X(12)+'" x2="'+X(12)+'" y1="'+(t-4)+'" y2="'+(t+ph)+'" stroke="var(--text-soft)" stroke-width="1"/><text class="ax" x="'+X(12)+'" y="'+(t-10)+'" text-anchor="middle">цель: год</text>';
+  var area='<polygon points="'+X(0)+','+Y(0)+' '+pts(A)+' '+X(N)+','+Y(0)+'"';
+  s+=area+' fill="var(--ok)" fill-opacity="0.16" clip-path="url(#cp-pos)"/>'+area+' fill="var(--bad)" fill-opacity="0.16" clip-path="url(#cp-neg)"/>';
+  if(B)s+='<polyline points="'+pts(B)+'" fill="none" stroke="var(--text-soft)" stroke-width="2" stroke-linejoin="round"/>';
+  s+='<polyline points="'+pts(A)+'" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>';
+  var ca=cross(A),pa=L.pay.payback(sc),pb=B?L.pay.payback(m):null,cb=B?cross(B):null;
+  if(cb!=null)s+='<circle cx="'+X(cb)+'" cy="'+Y(0)+'" r="5" fill="var(--surface-muted)" stroke="var(--text-soft)" stroke-width="2"/><text class="ax" x="'+X(cb)+'" y="'+(Y(0)+18)+'" text-anchor="middle">было: '+pb+'-й</text>';
+  if(ca!=null)s+='<circle cx="'+X(ca)+'" cy="'+Y(0)+'" r="6" fill="var(--s1)" stroke="var(--surface-muted)" stroke-width="2"/><text class="lb" x="'+(X(ca)-l>90?X(ca)-10:X(ca)+10)+'" y="'+(Y(0)-12)+'" text-anchor="'+(X(ca)-l>90?'end':'start')+'">'+pa+'-й месяц</text>';
+  s+='</svg>';
+  var full=L.pay.monthly(sc,sc.ramp+1);
+  return (two?'<div class="legend"><span class="lg"><i style="background:var(--text-soft)"></i>Как сейчас</span><span class="lg"><i style="background:var(--s1)"></i>С этим решением</span></div>':'<p class="figcap">Деньги второй точки нарастающим итогом, млн сум</p>')+s+
+    '<div class="tiles t3 lead"><div class="tile"><small>Вложения вернутся</small><b class="num '+(pa==null?'bad':pa<=12?'ok':'')+'">'+(pa==null?'позже 24 месяцев':'на '+pa+'-й месяц')+'</b></div><div class="tile"><small>Прибыль в месяц на плане</small><b class="num">'+mln(full)+'</b></div><div class="tile"><small>Самый глубокий минус</small><b class="num">'+mln(Math.min.apply(null,A))+'</b></div></div>';
+}
+/* Кейс «Скидка»: квадрат это один заказ */
+function squares(nAll,nBase,label){
+  var cols=20,p=11,rows=Math.ceil(nAll/cols),s='<svg viewBox="0 0 '+(cols*p)+' '+(Math.max(rows,1)*p)+'" role="img" aria-label="'+esc(label)+'">';
+  for(var i=0;i<nAll;i++)s+='<rect x="'+((i%cols)*p)+'" y="'+(Math.floor(i/cols)*p)+'" width="9" height="9" rx="2" fill="'+(i<nBase?'var(--s1)':'var(--s2)')+'"/>';
+  return s+'</svg>';
+}
+function saleFig(m){
+  var m0=L.sale.margin(m,0),m1=L.sale.margin(m,m.disc),need=L.sale.need(m),cap=400;
+  var right=need==null?'<span>При такой скидке каждый заказ приносит убыток: сколько ни продай, прибыли не будет.</span>':
+    squares(Math.min(need,cap),m.base,'Нужно заказов: '+need)+'<span>'+(need>cap?'нужно заказов: '+fmt(need)+', на рисунке первые '+cap:'синие заказы уже есть, оранжевые нужно добавить')+'</span>';
+  return '<div class="bars">'+
+    brow('Без скидки',seg(0,m0,m0,'var(--s1)','С заказа остаётся без скидки: '+sum(m0)),fmt(m0))+
+    brow('Со скидкой '+pct(m.disc),m1>0?seg(0,m1,m0,'var(--s1)','С заказа остаётся со скидкой: '+sum(m1)):'',fmt(m1),m1>0?'':'bad')+
+    '</div><div class="panes"><div class="pane"><b>Сейчас: '+m.base+' заказов в месяц</b>'+squares(m.base,m.base,'Сейчас '+m.base+' заказов')+'</div>'+
+    '<div class="pane"><b>Нужно для той же прибыли'+(need==null?'':': '+fmt(need))+'</b>'+right+'</div></div>'+
+    '<div class="tiles t3 lead"><div class="tile"><small>С заказа остаётся</small><b class="num '+(m1>0?'':'bad')+'">'+fmt(m1)+'</b></div><div class="tile"><small>Нужно заказов</small><b class="num">'+(need==null?'не хватит':fmt(need))+'</b></div><div class="tile"><small>Продажи должны вырасти</small><b class="num">'+(need==null?'не поможет':'в '+times(need/m.base)+' раза')+'</b></div></div>';
+}
+
+/* ---------- Уроки и кейсы ---------- */
+function minimal(okNow,okLess){return okNow&&!okLess;}
+var LESSONS={
+  unit:{tab:'Юнит-экономика',who:'Магазин футболок в Instagram',product:'acquiring',ctx:'заказ на 150 000 сум, с заказа остаётся 2 000 сум',
+    init:function(){return {price:150000,cost:90000,delivery:15000,feePct:2,ads:40000,n:1,on:{delivery:false,fee:false,ads:false}};},
+    draw:function(m,st,cur){return st.view==='customer'?customerFig(m):orderFig(m,st);},
+    steps:[
+      {type:'guess',text:'Футболку продают за 150 000 сум. Закупка 90 000, доставка 15 000, комиссия за оплату 2 %. Реклама: один покупатель обходится в 40 000. Сколько магазин зарабатывает с одного заказа?',
+        options:['60 000 сум','45 000 сум','2 000 сум','Магазин в убытке'],correct:2},
+      {type:'model',view:'order',toggles:true,ask:'Магазин учёл только закупку и думает, что с заказа остаётся 60 000 сум. Добавьте остальные расходы.',
+        check:function(m){return m.on.delivery&&m.on.fee&&m.on.ads;},
+        hint:function(){return 'Нажмите на каждую статью расходов под схемой.';},
+        explain:function(m){return 'С заказа остаётся '+sum(L.unit.perOrder(m))+'. Доставка, комиссия и реклама забрали почти всё, что казалось прибылью.';},
+        solve:function(m){m.on={delivery:true,fee:true,ads:true};}},
+      {type:'model',view:'order',setup:function(m){m.on={delivery:true,fee:true,ads:true};m.cost=90000;m.ads=40000;},
+        ask:'Цена прежняя. Измените расходы так, чтобы с заказа оставалось не меньше 20 000 сум.',
+        controls:[{k:'cost',label:'Закупка',min:70000,max:100000,step:1000,unit:'sum'},{k:'ads',label:'Реклама на покупателя',min:10000,max:60000,step:2000,unit:'sum'}],
+        check:function(m){return L.unit.perOrder(m)>=20000;},
+        hint:function(){return 'Снизьте рекламу на покупателя или найдите закупку дешевле.';},
+        explain:function(m){return 'Теперь с заказа остаётся '+sum(L.unit.perOrder(m))+'. Цена не менялась: прибыль выросла за счёт расходов.';},
+        solve:function(m){m.cost=90000;m.ads=22000;}},
+      {type:'model',view:'customer',setup:function(m){m.cost=90000;m.ads=40000;m.n=1;},
+        ask:'Рекламу платят один раз, а покупатель может вернуться. При скольких заказах от одного покупателя набирается 100 000 сум?',
+        controls:[{k:'n',label:'Заказов от одного покупателя',min:1,max:5,step:1,unit:'int'}],
+        check:function(m){return minimal(L.unit.perCustomer(m)>=100000,m.n>1&&L.unit.perCustomer(m,m.n-1)>=100000);},
+        hint:function(m){return L.unit.perCustomer(m)>=100000?'Хватит и меньшего числа заказов. Найдите наименьшее.':'Каждый заказ приносит '+sum(L.unit.margin(m))+', реклама '+sum(m.ads)+' оплачена один раз.';},
+        explain:function(){return '4 заказа: 4 × 42 000 − 40 000 = 128 000 сум. Первый заказ почти ничего не дал, магазин зарабатывает на повторных.';},
+        solve:function(m){m.n=4;}},
+      {type:'note',title:'Правило',lines:['<em>прибыль с заказа</em> = цена − закупка − доставка − комиссия','<em>прибыль с покупателя</em> = прибыль с заказа × число заказов − реклама на покупателя'],
+        terms:'В отчётах эти цифры называют так: маржа с заказа, стоимость привлечения покупателя (CAC) и доход от покупателя за всё время (LTV).'},
+      {type:'end',next:'be'}
+    ]},
+  be:{tab:'Безубыточность',who:'Кофейня у дома',product:'account',ctx:'точка безубыточности 67 чашек в день',
+    init:function(){return {fixed:30e6,price:25000,varc:10000,days:30,q:20};},
+    draw:function(m,st,cur){return beFig(m,st,cur);},
+    steps:[
+      {type:'guess',text:'Аренда и зарплаты кофейни: 30 млн сум в месяц. Чашка кофе стоит 25 000 сум, продукты на неё 10 000. Сколько чашек в день нужно продавать, чтобы не работать в убыток?',
+        options:['40 чашек','67 чашек','100 чашек','120 чашек'],correct:1},
+      {type:'model',drag:'q',setup:function(m){m.fixed=30e6;m.price=25000;m.q=20;},
+        ask:'Ведите синюю точку по графику. Найдите наименьшее число чашек, при котором кофейня не в убытке.',
+        controls:[{k:'q',label:'Чашек в день',min:0,max:150,step:1,unit:'int'}],
+        check:function(m){return minimal(L.be.profit(m,m.q)>=0,m.q>0&&L.be.profit(m,m.q-1)>=0);},
+        hint:function(m){return L.be.profit(m,m.q)<0?'Пока убыток: расходы выше выручки. Нужно продавать больше.':'Это уже с запасом. Найдите наименьшее число чашек без убытка.';},
+        explain:function(m){return m.q+' чашек в день. Левее этой точки кофейня теряет деньги, правее зарабатывает. Точка обведена на графике.';},
+        solve:function(m){m.q=67;}},
+      {type:'model',drag:'q',setup:function(m){m.fixed=36e6;m.price=25000;m.q=67;},
+        ask:'Аренду подняли: постоянные расходы теперь 36 млн сум. Найдите новую точку.',
+        controls:[{k:'q',label:'Чашек в день',min:0,max:150,step:1,unit:'int'}],
+        check:function(m){return minimal(L.be.profit(m,m.q)>=0,m.q>0&&L.be.profit(m,m.q-1)>=0);},
+        hint:function(m){return L.be.profit(m,m.q)<0?'Линия расходов поднялась, 67 чашек уже не хватает.':'Найдите наименьшее число чашек без убытка.';},
+        explain:function(){return '80 чашек в день. Расходы выросли на 6 млн, и точка сдвинулась на 13 чашек в день.';},
+        solve:function(m){m.q=80;}},
+      {type:'model',setup:function(m){m.fixed=30e6;m.price=25000;m.q=50;},
+        ask:'Больше 50 чашек в день продать не получается. Найдите наименьшую цену, при которой 50 чашек хватает.',
+        controls:[{k:'price',label:'Цена чашки',min:20000,max:35000,step:1000,unit:'sum'}],
+        check:function(m){return minimal(L.be.profit(m,m.q)>=0,L.be.profit(m,m.q,m.price-1000)>=0);},
+        hint:function(m){return L.be.profit(m,m.q)<0?'При такой цене 50 чашек не покрывают расходы.':'Хватит и меньшей цены. Найдите наименьшую.';},
+        explain:function(){return '30 000 сум. С каждой чашки остаётся 20 000, и 50 чашек в день за месяц дают ровно 30 млн.';},
+        solve:function(m){m.price=30000;}},
+      {type:'note',title:'Правило',lines:['<em>точка безубыточности</em> = постоянные расходы ÷ (цена − расходы на одну штуку)','30 000 000 ÷ 15 000 = 2 000 чашек в месяц, около 67 в день'],
+        terms:'Постоянные расходы не зависят от продаж: аренда, зарплаты. Переменные растут с каждой проданной штукой: продукты, упаковка.'},
+      {type:'end',next:'ads'}
+    ]},
+  ads:{tab:'Реклама',who:'Магазин футболок запускает рекламу',product:'account',ctx:'покупатель стоит 50 000 сум, с заказа остаётся 42 000 сум',
+    init:function(){return {budget:5e6,cpm:50000,ctr:2,cr:5,margin:42000};},
+    draw:function(m){return adsFig(m);},
+    steps:[
+      {type:'guess',text:'На рекламу потратили 5 млн сум. Её показали 100 000 раз, 2 % людей перешли в магазин, 5 % из перешедших купили. Во сколько обошёлся один покупатель?',
+        options:['2 500 сум','5 000 сум','50 000 сум','500 000 сум'],correct:2},
+      {type:'model',setup:function(m){m.budget=5e6;m.ctr=2;m.cr=5;},
+        ask:'Покупатель обошёлся в 50 000 сум, а с заказа остаётся 42 000: реклама в убыток. Поднимите долю покупающих, чтобы она вышла в плюс.',
+        controls:[{k:'cr',label:'Покупают из перешедших',min:1,max:10,step:1,unit:'pct'}],
+        check:function(m){return L.ads.profit(m)>0;},
+        hint:function(){return 'Чем больше посетителей покупает, тем дешевле обходится каждый покупатель.';},
+        explain:function(m){return 'При '+pct(m.cr)+' покупают '+fmt(L.ads.buyers(m))+' человек, каждый обошёлся в '+sum(L.ads.cac(m))+'. Это меньше 42 000, реклама в плюсе.';},
+        solve:function(m){m.cr=6;}},
+      {type:'model',setup:function(m){m.budget=5e6;m.ctr=2;m.cr=5;},
+        ask:'Вернём 5 %. Теперь улучшите объявление: при какой доле переходов реклама выходит в плюс?',
+        controls:[{k:'ctr',label:'Переходят из увидевших',min:0.5,max:5,step:0.5,unit:'pct'}],
+        check:function(m){return L.ads.profit(m)>0;},
+        hint:function(){return 'За те же деньги нужно больше переходов.';},
+        explain:function(m){return 'При '+pct(m.ctr)+' переходов тот же бюджет приводит '+fmt(L.ads.buyers(m))+' покупателей. Итог: +'+mln(L.ads.profit(m))+' сум.';},
+        solve:function(m){m.ctr=2.5;}},
+      {type:'model',setup:function(m){m.budget=5e6;m.ctr=2;m.cr=5;},
+        ask:'Воронка прежняя: 2 % и 5 %. Удвойте бюджет до 10 млн сум и посмотрите на итог.',
+        controls:[{k:'budget',label:'Бюджет на рекламу',min:1e6,max:10e6,step:1e6,unit:'mln'}],
+        check:function(m){return m.budget===10e6;},
+        hint:function(){return 'Поставьте бюджет на 10 млн сум.';},
+        explain:function(){return 'Покупателей стало вдвое больше, и убыток вдвое больше: −1,6 млн. Сначала улучшают воронку, потом добавляют бюджет.';},
+        solve:function(m){m.budget=10e6;}},
+      {type:'note',title:'Правило',lines:['<em>цена покупателя</em> = бюджет ÷ число покупателей','реклама окупается, когда с покупателя остаётся больше, чем он стоил'],
+        terms:'Цену покупателя в отчётах называют CAC. Окупаемость рекламы (ROMI) показывает, сколько прибыли принёс каждый потраченный сум.'},
+      {type:'end',next:'cash'}
+    ]},
+  cash:{tab:'Деньги на счёте',who:'Оптовая поставка',product:'line',ctx:'разрыв 30 млн сум на 4 недели',
+    init:function(){return {start:50e6,buy:80e6,sell:100e6,sup:0,cus:4,pre:0};},
+    draw:function(m,st,cur){return cashFig(m,st,cur);},
+    steps:[
+      {type:'guess',text:'На счёте 50 млн сум. Вы купили товар за 80 млн и продали за 100 млн. Поставщику платите сразу, покупатель заплатит через 4 недели. Сделка прибыльная. Хватит ли денег?',
+        options:['Да, прибыль 20 млн','Нет, 4 недели счёт в минусе на 30 млн','Нет, не хватит 80 млн'],correct:1},
+      {type:'model',setup:function(m){m.sup=0;m.cus=4;m.pre=0;},
+        ask:'Попросите у покупателя предоплату. Какая наименьшая предоплата не даёт счёту уйти в минус?',
+        controls:[{k:'pre',label:'Предоплата',min:0,max:100,step:10,unit:'pct'}],
+        check:function(m){return minimal(L.cash.min(m)>=0,m.pre>0&&L.cash.min(copy(m,{pre:m.pre-10}))>=0);},
+        hint:function(m){return L.cash.min(m)<0?'Счёт всё ещё уходит в минус.':'Хватит и меньшей предоплаты. Найдите наименьшую.';},
+        explain:function(){return '30 %. Покупатель сразу платит 30 млн, и после оплаты поставщику на счёте ровно ноль.';},
+        solve:function(m){m.pre=30;}},
+      {type:'model',chips:['sup'],setup:function(m){m.sup=0;m.cus=4;m.pre=0;},
+        ask:'Предоплаты нет. Перетащите плату поставщику на более позднюю неделю. Какая самая ранняя неделя подходит?',
+        controls:[{k:'sup',label:'Плата поставщику, неделя',min:0,max:8,step:1,unit:'int'}],
+        check:function(m){return minimal(L.cash.min(m)>=0,m.sup>0&&L.cash.min(copy(m,{sup:m.sup-1}))>=0);},
+        hint:function(m){return L.cash.min(m)<0?'Вы платите раньше, чем приходят деньги покупателя.':'Можно заплатить и раньше. Найдите самую раннюю неделю.';},
+        explain:function(){return 'Четвёртая неделя: вы платите поставщику в тот день, когда приходят деньги покупателя. Это отсрочка на 4 недели.';},
+        solve:function(m){m.sup=4;}},
+      {type:'model',chips:['sup'],setup:function(m){m.sup=4;m.cus=6;m.pre=0;},
+        ask:'Покупатель задержал оплату и заплатит на шестой неделе. Поставщик ждёт до четвёртой. Не дайте счёту уйти в минус.',
+        controls:[{k:'pre',label:'Предоплата',min:0,max:100,step:10,unit:'pct'},{k:'sup',label:'Плата поставщику, неделя',min:0,max:8,step:1,unit:'int'}],
+        check:function(m){return L.cash.min(m)>=0;},
+        hint:function(){return 'Поможет и предоплата, и более поздняя плата поставщику.';},
+        explain:function(){return 'Счёт не уходит в минус. Задержка на две недели уже создаёт разрыв, поэтому сроки оплаты записывают в договор.';},
+        solve:function(m){m.pre=30;m.sup=4;}},
+      {type:'note',title:'Правило',lines:['<em>прибыль</em> считают по сделке, а <em>деньги</em> приходят и уходят по датам','разрыв закрывают предоплатой, отсрочкой или запасом на счёте'],
+        terms:'Время, когда нужно платить, а денег на счёте ещё нет, называют кассовым разрывом. Его видно заранее, если расписать платежи по неделям.'},
+      {type:'end',next:'second'}
+    ]},
+  second:{tab:'Вторая точка',who:'Разбор кейса',isCase:true,product:'invest',ctx:'вложения 180 млн сум, окупаемость на 17-й месяц',
+    init:function(){return {invest:180e6,fixed:30e6,margin:15000,q:80,ramp:3,scn:'base'};},
+    draw:function(m){return payFig(m);},
+    steps:[
+      {type:'story',title:'Открывать ли вторую кофейню',text:'Первая кофейня работает в плюс. Владелец нашёл помещение для второй и рассчитывает вернуть вложения за год. В плане у него 80 чашек в день.',
+        facts:[['Вложения','180 млн сум'],['Расходы в месяц','30 млн сум'],['С чашки остаётся','15 000 сум'],['Первые 3 месяца','продажи вдвое ниже плана']]},
+      {type:'guess',text:'При плане в 80 чашек в день: когда вторая точка вернёт вложенные 180 млн сум?',
+        options:['Через полгода','Через год','Через полтора года','Позже чем через два года'],correct:3},
+      {type:'model',setup:function(m){m.q=80;m.scn='base';},
+        ask:'При 80 чашках линия не доходит до нуля и за два года. Найдите, сколько чашек в день нужно, чтобы вернуть вложения за 12 месяцев.',
+        controls:[{k:'q',label:'Чашек в день по плану',min:60,max:150,step:5,unit:'int'}],
+        check:function(m){var p=L.pay.payback(m),p2=L.pay.payback(copy(m,{q:m.q-5}));return minimal(p!=null&&p<=12,p2!=null&&p2<=12);},
+        hint:function(m){var p=L.pay.payback(m);return p!=null&&p<=12?'Хватит и меньшего. Найдите наименьшее число чашек.':'Пока дольше года: линия пересекает ноль правее отметки «цель: год».';},
+        explain:function(){return '115 чашек в день. Это почти в полтора раза больше плана владельца: с 80 чашками вложения не возвращаются и за два года.';},
+        solve:function(m){m.q=115;}},
+      {type:'model',setup:function(m){m.q=100;m.scn='base';},
+        ask:'Честный план: 100 чашек в день, вложения вернутся на 17-й месяц. Сравните три решения и выберите то, которое возвращает деньги быстрее всего.',
+        controls:[{k:'scn',type:'options',options:[{v:'price',label:'Поднять цену чашки на 3 000 сум'},{v:'rent',label:'Найти аренду дешевле на 5 млн в месяц'},{v:'ramp',label:'Выйти на план за 1 месяц вместо 3'}]}],
+        check:function(m){return m.scn==='price';},
+        hint:function(m){return m.scn==='base'?'Нажмите на вариант и посмотрите, куда сдвинется точка на нуле.':'Сравните месяц окупаемости у всех трёх вариантов.';},
+        explain:function(){return 'Цена: 11-й месяц. Аренда: 13-й. Быстрый запуск: 14-й. Цена действует сильнее всего, но только если покупатели не уйдут.';},
+        solve:function(m){m.scn='price';}},
+      {type:'note',title:'Что показал разбор',lines:['<em>срок окупаемости</em> = вложения ÷ прибыль в месяц, с учётом месяцев разгона','план продаж проверяют до вложений: 80 и 115 чашек это два разных решения'],
+        terms:'Такой расчёт называют финансовой моделью. Её просят показать, когда бизнес берёт кредит на открытие.'},
+      {type:'end',next:'sale'}
+    ]},
+  sale:{tab:'Скидка 20 %',who:'Разбор кейса',isCase:true,product:'account',ctx:'при скидке 20 % нужно 334 заказа вместо 100',
+    init:function(){return {price:150000,cost:90000,delivery:15000,feePct:2,disc:0,base:100};},
+    draw:function(m){return saleFig(m);},
+    steps:[
+      {type:'story',title:'Сколько стоит распродажа',text:'Магазин футболок готовит распродажу: скидка 20 % на всё. Владелец уверен, что продажи вырастут и он заработает больше.',
+        facts:[['Продажи','100 заказов в месяц'],['Цена','150 000 сум'],['С заказа остаётся','42 000 сум'],['Прибыль в месяц','4,2 млн сум']]},
+      {type:'guess',text:'На сколько должны вырасти продажи при скидке 20 %, чтобы прибыль не упала?',
+        options:['На 20 %','На 25 %','В 2 раза','Больше чем в 3 раза'],correct:3},
+      {type:'model',setup:function(m){m.disc=0;},
+        ask:'Поставьте скидку 20 % и посмотрите, сколько заказов нужно, чтобы заработать те же 4,2 млн сум.',
+        controls:[{k:'disc',label:'Скидка',min:0,max:30,step:1,unit:'pct'}],
+        check:function(m){return m.disc===20;},
+        hint:function(){return 'Поставьте скидку ровно 20 %.';},
+        explain:function(m){return 'Со скидкой 20 % с заказа остаётся '+sum(L.sale.margin(m,20))+' вместо 42 000. Чтобы заработать столько же, нужно '+L.sale.need(m,20)+' заказа вместо 100.';},
+        solve:function(m){m.disc=20;}},
+      {type:'model',setup:function(m){m.disc=20;},
+        ask:'Реклама распродажи может поднять продажи в полтора раза: до 150 заказов. Найдите самую большую скидку, при которой прибыль не падает.',
+        controls:[{k:'disc',label:'Скидка',min:0,max:30,step:1,unit:'pct'}],
+        check:function(m){var a=L.sale.need(m),b=L.sale.need(m,m.disc+1);return minimal(a!=null&&a<=150,b!=null&&b<=150);},
+        hint:function(m){var a=L.sale.need(m);return a!=null&&a<=150?'Можно дать скидку больше. Найдите самую большую.':'При такой скидке 150 заказов не хватит.';},
+        explain:function(){return '9 %. Уже при 10 % нужно 154 заказа. Скидка съедает прибыль быстрее, чем кажется.';},
+        solve:function(m){m.disc=9;}},
+      {type:'note',title:'Что показал разбор',lines:['<em>нужно заказов</em> = прежняя прибыль ÷ то, что остаётся с заказа после скидки','скидка 20 % забирает 70 % того, что оставалось с заказа'],
+        terms:'Скидка вычитается из маржи: закупка и доставка не дешевеют. Чем меньше остаётся с заказа, тем дороже обходится скидка.'},
+      {type:'end',next:'unit'}
+    ]}
+};
+var ORDER=['unit','be','ads','cash','second','sale'];
+
+/* ---------- Плеер ---------- */
+var cur=null,stage=$('#stage'),foot=$('#lfoot');
+function lesson(){return LESSONS[cur.id];}
+function step(){return lesson().steps[cur.i];}
+function guessStep(){var s=lesson().steps;for(var i=0;i<s.length;i++)if(s[i].type==='guess')return {i:i,st:s[i]};return null;}
+function start(id){cur={id:id,i:0,guess:null,tries:0,status:'idle',m:LESSONS[id].init()};render();}
+function go(i){cur.i=i;cur.tries=0;cur.status='idle';var st=step();if(st.setup)st.setup(cur.m);render();}
+function valText(c,v){return c.unit==='sum'?sum(v):c.unit==='pct'?pct(v):c.unit==='mln'?mln(v)+' сум':String(v);}
+function drawFig(){var f=$('#fig');if(f)f.innerHTML=lesson().draw(cur.m,step(),cur);}
+function locked(){return cur.status==='right'||cur.status==='shown';}
+function renderFoot(){
+  var st=step(),h='';
+  if(st.type==='story')h='<button class="btn" id="main">Разобрать кейс</button>';
+  else if(st.type==='guess')h='<button class="btn" id="main"'+(cur.guess==null?' disabled':'')+'>Проверить на модели</button>';
+  else if(st.type==='model'){
+    if(locked())h='<button class="btn" id="main">Дальше</button>';
+    else h=(cur.tries>=2?'<button class="link" id="show">Показать ответ</button>':'')+'<button class="btn" id="main">Проверить</button>';
+  }else if(st.type==='note')h='<button class="btn" id="main">Дальше</button>';
+  foot.innerHTML=h;foot.hidden=!h;
+}
+function renderFb(){
+  var box=$('#fb');if(!box)return;var st=step();
+  if(cur.status==='right')box.innerHTML='<div class="fb right"><b>Верно!</b><span>'+st.explain(cur.m)+'</span></div>';
+  else if(cur.status==='wrong')box.innerHTML='<div class="fb wrong"><b>Пока не так</b><span>'+st.hint(cur.m)+'</span></div>';
+  else if(cur.status==='shown')box.innerHTML='<div class="fb shown"><b>Ответ показан</b><span>'+st.explain(cur.m)+'</span></div>';
+  else box.innerHTML='';
+}
+function ctlHtml(c){
+  if(c.type==='options')return '<div class="opts">'+c.options.map(function(o){return '<button class="opt" data-set="'+c.k+':'+o.v+'" aria-pressed="'+(cur.m[c.k]===o.v)+'"'+(locked()?' disabled':'')+'>'+o.label+'</button>';}).join('')+'</div>';
+  return '<div class="ctl"><label for="ctl-'+c.k+'">'+c.label+'</label><output id="out-'+c.k+'">'+valText(c,cur.m[c.k])+'</output><input type="range" id="ctl-'+c.k+'" data-k="'+c.k+'" min="'+c.min+'" max="'+c.max+'" step="'+c.step+'" value="'+cur.m[c.k]+'"'+(locked()?' disabled':'')+'></div>';
+}
+function render(){
+  var ls=lesson(),st=step(),n=ls.steps.length,gs=guessStep();
+  $('#tabs').innerHTML=ORDER.map(function(id){return (id==='second'?'<span class="tabsep">Кейсы</span>':'')+'<button class="tab" role="tab" data-lesson="'+id+'" aria-selected="'+(id===cur.id)+'">'+LESSONS[id].tab+'</button>';}).join('');
+  var p='';for(var i=0;i<n-1;i++)p+='<i class="'+(i<cur.i||st.type==='end'?'on':'')+'"></i>';
+  $('#prog').innerHTML=p;$('#lmeta').textContent=st.type==='end'?'готово':'шаг '+(cur.i+1)+' из '+(n-1);
+  var h='';
+  if(st.type==='story'){
+    h='<div class="kicker">Разбор кейса · учебный пример</div><h3 class="ask">'+st.title+'</h3><p class="story">'+st.text+'</p><div class="tiles facts">'+st.facts.map(function(f){return '<div class="tile"><small>'+f[0]+'</small><b>'+f[1]+'</b></div>';}).join('')+'</div>';
+  }else if(st.type==='guess'){
+    h='<div class="kicker">'+ls.who+'</div><p class="ask">'+st.text+'</p><div class="opts">'+st.options.map(function(o,i){return '<button class="opt" data-opt="'+i+'" aria-pressed="'+(cur.guess===i)+'">'+o+'</button>';}).join('')+'</div><p class="recap">Это догадка: ошибки здесь нет. Ответ вы проверите на модели.</p>';
+  }else if(st.type==='model'){
+    if(gs&&cur.i===gs.i+1&&cur.guess!=null)h+='<p class="recap">Ваша догадка: «'+gs.st.options[cur.guess]+'». Проверьте её на модели.</p>';
+    h+='<p class="ask">'+st.ask+'</p><div class="fig" id="fig"></div>';
+    if(st.controls)h+='<div class="ctls">'+st.controls.map(ctlHtml).join('')+'</div>';
+    h+='<div id="fb" aria-live="polite"></div>';
+  }else if(st.type==='note'){
+    var ok=gs&&cur.guess===gs.st.correct;
+    h='<div class="kicker">'+st.title+'</div><div class="rule">'+st.lines.map(function(x){return '<p class="formula">'+x+'</p>';}).join('')+'</div><p class="terms">'+st.terms+'</p>'+
+      (gs&&cur.guess!=null?'<p class="recap">Ваша догадка в начале: «'+gs.st.options[cur.guess]+'». '+(ok?'Она подтвердилась.':'Модель показала другой ответ: «'+gs.st.options[gs.st.correct]+'».')+'</p>':'');
+  }else{
+    h='<div class="done"><div class="check"><svg viewBox="0 0 24 24" fill="none" stroke="var(--ok)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h3>'+(ls.isCase?'Кейс разобран':'Урок пройден')+'</h3><p class="story">Дальше человек считает то же самое на своих цифрах и видит продукт банка под свою задачу.</p>'+
+      '<div class="row"><a class="btn second" href="#cifry">Посчитать на своих цифрах</a><button class="btn second" data-lesson="'+st.next+'">'+(LESSONS[st.next].isCase?'Следующий кейс':'Следующий урок')+'</button></div>'+productHtml(ls.product,'l',ls.ctx)+'</div>';
+  }
+  stage.innerHTML=h;drawFig();renderFb();renderFoot();
+}
+var PRODUCTS={
+  account:{t:'Счёт для бизнеса',d:'Все поступления и платежи в одном месте: видно, сколько денег на счёте сегодня и что уйдёт на этой неделе.'},
+  acquiring:{t:'Приём оплаты картой и по QR',d:'Комиссия за оплату входит в расходы на заказ. В схеме из урока видно, сколько она забирает.'},
+  line:{t:'Кредитная линия на разрыв',d:'Деньги на те недели, когда поставщику платить уже нужно, а покупатель ещё не заплатил.'},
+  invest:{t:'Кредит на открытие и развитие',d:'На ремонт, оборудование и первые месяцы, пока новая точка выходит на план продаж.'}
+};
+function productHtml(key,id,ctx){
+  var p=PRODUCTS[key];
+  return '<div class="product" data-prod="'+id+'" data-ctx="'+esc(ctx||'')+'"><div class="kicker">TBC Biznes · пример блока</div><h3>'+p.t+'</h3><p>'+p.d+'</p>'+
+    '<div class="row"><button class="btn" data-act="apply">Оставить заявку</button><button class="btn second" data-act="consult">Консультация</button><button class="link" data-act="site">На сайт банка</button></div>'+
+    '<div class="panel" hidden></div><p class="hint">Название, условия и ссылку даёт банк.</p></div>';
+}
+function panelHtml(act,id,ctx){
+  var demo='<p class="demo">Демо: данные никуда не отправляются и не сохраняются.</p>';
+  if(act==='site')return '<p class="sent">В рабочей версии здесь откроется страница продукта на сайте банка, а переход засчитается в статистике.</p>';
+  if(act==='consult')return '<form data-lead="consult"><div class="field"><label for="ph-'+id+'">Телефон</label><input id="ph-'+id+'" inputmode="tel" placeholder="+998 90 000 00 00"></div><div class="field"><label>Когда удобно говорить</label><div class="times"><button type="button" data-time aria-pressed="true">Сегодня</button><button type="button" data-time aria-pressed="false">Завтра утром</button><button type="button" data-time aria-pressed="false">Завтра после обеда</button></div></div>'+(ctx?'<p class="ctx">Консультант увидит расчёт из урока: '+ctx+'.</p>':'')+'<button class="btn" type="submit">Заказать звонок</button>'+demo+'</form>';
+  return '<form data-lead="apply"><div class="field"><label for="nm-'+id+'">Имя</label><input id="nm-'+id+'" placeholder="Как к вам обращаться"></div><div class="field"><label for="tel-'+id+'">Телефон</label><input id="tel-'+id+'" inputmode="tel" placeholder="+998 90 000 00 00"></div>'+(ctx?'<p class="ctx">К заявке приложим расчёт из урока: '+ctx+'.</p>':'')+'<button class="btn" type="submit">Отправить заявку</button>'+demo+'</form>';
+}
+document.addEventListener('click',function(e){
+  var tm=e.target.closest('[data-time]');
+  if(tm){Array.prototype.forEach.call(tm.parentNode.children,function(b){b.setAttribute('aria-pressed',String(b===tm));});return;}
+  var b=e.target.closest('[data-act]');if(!b)return;var box=b.closest('.product'),panel=box.querySelector('.panel');
+  panel.innerHTML=panelHtml(b.dataset.act,box.dataset.prod,box.dataset.ctx);panel.hidden=false;
+});
+document.addEventListener('submit',function(e){
+  var fm=e.target.closest('[data-lead]');if(!fm)return;e.preventDefault();
+  fm.parentNode.innerHTML='<p class="sent">'+(fm.dataset.lead==='consult'?'Звонок заказан.':'Заявка отправлена.')+' Так это увидит читатель. В демо ничего не отправлено: в рабочей версии заявку вместе с расчётом из урока получит менеджер банка.</p>';
+});
+function onChange(){if(cur.status==='wrong'){cur.status='idle';renderFb();}drawFig();}
+$('#lesson').addEventListener('click',function(e){
+  var t=e.target.closest('[data-lesson],[data-opt],[data-tog],[data-set],#main,#show');if(!t)return;
+  if(t.dataset.lesson){start(t.dataset.lesson);return;}
+  var st=step();
+  if(t.dataset.opt!=null){cur.guess=Number(t.dataset.opt);render();return;}
+  if(t.dataset.tog&&!locked()){cur.m.on[t.dataset.tog]=!cur.m.on[t.dataset.tog];onChange();return;}
+  if(t.dataset.set&&!locked()){var kv=t.dataset.set.split(':');cur.m[kv[0]]=cur.m[kv[0]]===kv[1]?'base':kv[1];
+    Array.prototype.forEach.call(stage.querySelectorAll('[data-set]'),function(b){b.setAttribute('aria-pressed',String(b.dataset.set===kv[0]+':'+cur.m[kv[0]]));});onChange();return;}
+  if(t.id==='show'){st.solve(cur.m);cur.status='shown';render();return;}
+  if(t.id==='main'){
+    if(st.type!=='model'||locked()){go(cur.i+1);return;}
+    if(st.check(cur.m)){cur.status='right';render();}
+    else{cur.tries++;cur.status='wrong';renderFb();renderFoot();}
+  }
+});
+function syncCtl(k){var c=(step().controls||[]).filter(function(x){return x.k===k;})[0],inp=$('#ctl-'+k),out=$('#out-'+k);if(inp)inp.value=cur.m[k];if(c&&out)out.textContent=valText(c,cur.m[k]);}
+stage.addEventListener('input',function(e){
+  var k=e.target.dataset&&e.target.dataset.k;if(!k||locked())return;
+  cur.m[k]=Number(e.target.value);syncCtl(k);onChange();
+});
+/* Прямо на рисунке: число чашек ведут по графику, плату поставщику переносят на другую неделю */
+var drag=null;
+function dragTo(e){
+  var svg=$('#fig svg');if(!svg||!drag)return;var r=svg.getBoundingClientRect(),k,v;
+  if(drag==='q'){var g=beGeo();k='q';v=Math.round(((e.clientX-r.left)/r.width*g.W-g.l)/(g.W-g.l-g.r)*g.qmax);v=Math.max(0,Math.min(g.qmax,v));}
+  else{var c=cashGeo();k=drag;v=Math.round(((e.clientX-r.left)/r.width*c.W-c.l-c.band/2)/c.band);v=Math.max(0,Math.min(L.cash.weeks,v));}
+  if(v===cur.m[k])return;cur.m[k]=v;syncCtl(k);onChange();
+}
+stage.addEventListener('pointerdown',function(e){
+  if(locked()||step().type!=='model')return;var st=step(),chip=e.target.closest('[data-chip]');
+  if(chip&&(st.chips||[]).indexOf(chip.dataset.chip)>=0){drag=chip.dataset.chip;e.preventDefault();return;}
+  if(st.drag==='q'&&e.target.closest('#fig svg')){drag='q';dragTo(e);}
+});
+window.addEventListener('pointermove',function(e){if(drag)dragTo(e);});
+window.addEventListener('pointerup',function(){drag=null;});
+window.addEventListener('pointercancel',function(){drag=null;});
+
+/* ---------- Первый экран: живая схема ---------- */
+var hero={price:150000,cost:90000,delivery:15000,feePct:2,ads:40000,on:{delivery:true,fee:true,ads:true}};
+function drawHero(){
+  var box=$('#hero-fig');box.innerHTML=flowFig(hero,box.clientWidth<470);
+  $('#h-price-out').textContent=sum(hero.price);$('#h-ads-out').textContent=sum(hero.ads);
+  var left=L.unit.perOrder(hero);
+  $('#h-read').innerHTML=(left>=0?'С заказа остаётся ':'Убыток с заказа ')+'<span class="num '+(left>0?'ok':'bad')+'">'+sum(Math.abs(left))+'</span>';
+}
+$('#h-price').addEventListener('input',function(e){hero.price=Number(e.target.value);drawHero();});
+$('#h-ads').addEventListener('input',function(e){hero.ads=Number(e.target.value);drawHero();});
+
+/* ---------- Кейсы и курсы ---------- */
+var CASES=[
+  {id:'second',t:'Открывать ли вторую кофейню',q:'Владелец ждёт окупаемости за год. Проверьте его план и сравните три решения на графике денег по месяцам.',meta:'5 шагов · 4 минуты'},
+  {id:'sale',t:'Сколько стоит распродажа',q:'Скидка 20 % на всё. Посчитайте, сколько заказов нужно, чтобы прибыль не упала, и найдите безопасную скидку.',meta:'5 шагов · 3 минуты'}
+];
+$('#cases').innerHTML=CASES.map(function(c){return '<button class="course" data-open="'+c.id+'"><span class="badge case">Кейс</span><h3>'+c.t+'</h3><p class="q">'+c.q+'</p><ul><li>'+c.meta+'</li></ul><span class="go">Разобрать кейс</span></button>';}).join('');
+var COURSES=[
+  {t:'Юнит-экономика',q:'Зарабатывает ли один заказ',l:['Заказ под лупой','Покупатель возвращается','Кейс: сколько стоит распродажа'],live:'unit'},
+  {t:'Точка безубыточности',q:'Сколько продавать, чтобы выйти в ноль',l:['Постоянные и переменные расходы','Точка на графике','Кейс: вторая кофейня'],live:'be'},
+  {t:'Реклама и окупаемость',q:'Во сколько обходится покупатель',l:['Воронка: показы, переходы, покупки','Цена покупателя','Когда добавлять бюджет'],live:'ads'},
+  {t:'Деньги на счёте',q:'Почему прибыль есть, а денег нет',l:['Кассовый разрыв','Платёжный календарь','Запас на счёте'],live:'cash'},
+  {t:'Цена и скидки',q:'Как цена меняет прибыль',l:['Наценка и маржа','Скидка и объём продаж','Акции без убытка']},
+  {t:'Налоги малого бизнеса',q:'Сколько уйдёт в бюджет',l:['Налог с оборота и НДС','Налоги с зарплаты','Календарь платежей']},
+  {t:'Учёт без бухгалтера',q:'Три отчёта на одной странице',l:['Прибыли и убытки','Движение денег','Баланс']},
+  {t:'Кредит для бизнеса',q:'Сколько на самом деле стоит заём',l:['Ставка и переплата','График платежей','Когда кредит окупается']}
+];
+$('#courses').innerHTML=COURSES.map(function(c){
+  var body='<span class="badge '+(c.live?'live':'idea')+'">'+(c.live?'Есть в демо':'План')+'</span><h3>'+c.t+'</h3><p class="q">'+c.q+'</p><ul>'+c.l.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul>';
+  return c.live?'<button class="course" data-open="'+c.live+'">'+body+'</button>':'<div class="course">'+body+'</div>';
+}).join('');
+$('#products').innerHTML=productHtml('account','p1','')+productHtml('acquiring','p2','')+productHtml('line','p3','разрыв 30 млн сум на 4 недели')+productHtml('invest','p4','вложения 180 млн сум, окупаемость на 17-й месяц');
+function openFromCard(e){var b=e.target.closest('[data-open]');if(!b)return;start(b.dataset.open);$('#uroki').scrollIntoView({behavior:'smooth',block:'start'});}
+$('#courses').addEventListener('click',openFromCard);$('#cases').addEventListener('click',openFromCard);
+
+/* ---------- Мои цифры ---------- */
+function num(id){var v=parseFloat(String($('#'+id).value).replace(/\s/g,'').replace(',','.'));return isFinite(v)&&v>=0?v:0;}
+function calc(){
+  var s={price:num('c-price'),cost:num('c-cost'),delivery:num('c-delivery'),feePct:num('c-fee'),ads:num('c-ads'),on:{delivery:true,fee:true,ads:true}},n=Math.max(1,num('c-n')),fixed=num('c-fixed');
+  var mg=L.unit.margin(s),perC=n*mg-s.ads,perO=perC/n,be=perO>0?Math.ceil(fixed/perO):null,box=$('#results');
+  box.innerHTML=
+    (s.price>0?'<div class="fig"><p class="figcap">Ваш заказ: куда уходит цена</p>'+flowFig(s,box.clientWidth<500)+'</div>':'')+
+    '<div class="res"><small>С одного покупателя за всё время</small><b class="num '+(perC>0?'ok':'bad')+'">'+sum(perC)+'</b><p>'+(perC>0?'Реклама окупается: покупатель приносит больше, чем стоил.':'Реклама не окупается: покупатель стоит больше, чем приносит.')+'</p></div>'+
+    '<div class="res"><small>Заказов в месяц, чтобы покрыть постоянные расходы</small><b class="num">'+(be==null?'не выйти в ноль':fmt(be))+'</b><p>'+(be==null?'Каждый заказ приносит убыток, продажи его только увеличат.':'Это около '+fmt(Math.ceil(be/30))+' в день. Всё, что выше, уже прибыль.')+'</p></div>'+
+    productHtml('account','c','с одного покупателя остаётся '+sum(perC));
+}
+$('#calc').addEventListener('input',calc);$('#calc').addEventListener('submit',function(e){e.preventDefault();});
+
+
+/* ---------- Подсказка на рисунке ---------- */
+var tip=$('#tip');
+function showTip(e){var t=e.target.closest&&e.target.closest('[data-tip]');if(!t||drag){tip.hidden=true;return;}
+  tip.textContent=t.dataset.tip;tip.hidden=false;var r=t.getBoundingClientRect();
+  var x=Math.min(window.innerWidth-tip.offsetWidth-8,Math.max(8,r.left+r.width/2-tip.offsetWidth/2));
+  tip.style.left=x+'px';tip.style.top=Math.max(8,r.top-tip.offsetHeight-8)+'px';}
+document.addEventListener('pointerover',showTip);document.addEventListener('focusin',showTip);
+document.addEventListener('pointerout',function(e){if(e.target.closest&&e.target.closest('[data-tip]'))tip.hidden=true;});
+document.addEventListener('focusout',function(){tip.hidden=true;});
+window.addEventListener('scroll',function(){tip.hidden=true;},{passive:true});
+
+window.addEventListener('resize',function(){if(cur)drawFig();drawHero();});
+start('unit');drawHero();calc();
+})();
+</script>
+</body>
+</html>
